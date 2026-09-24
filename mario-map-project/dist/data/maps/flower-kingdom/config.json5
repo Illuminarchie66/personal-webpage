@@ -1,0 +1,39 @@
+{
+    id: "flower-kingdom",
+    type: "image",
+
+    label: "Flower Kingdom",
+    mapPreview: "/data/maps/flower-kingdom/preview.jpg",
+
+    options: {
+        crs: "simple",
+        minZoom: 0,
+        maxZoom: 2,
+        zoom: 1,
+        zoomDelta: 0.5,
+        zoomSnap: 0.5,
+        center: [-510.50, 825.0000],
+        attributionControl: false,
+    },
+
+    imagePath: "/data/maps/flower-kingdom/flower-kingdom.jpg",
+
+    features: {
+        wrapX: false,
+    },
+
+    attribution: {
+        creator: "Nintendo",
+        game: "Super Mario Bros. Wonder",
+        source: {
+            label: "Super Mario Wiki",
+            url: "https://mario.wiki.gallery/images/thumb/7/7c/SMBW_Flower_Kingdom_Map.jpg/1600px-SMBW_Flower_Kingdom_Map.jpg"
+        },
+        links: [
+            {
+                label: "Super Mario Wiki", 
+                url: "https://www.mariowiki.com/Flower_Kingdom"
+            }
+        ]
+    }
+}
