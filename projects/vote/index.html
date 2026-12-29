@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Archie Harrodine | University Modules</title>
+    <meta name="description" content="Archie Harrodine - Vote Page">
+    <meta name="keywords" content="voting, game, pass around">
+    <meta name="author" content="Archie Harrodine">
+
+    <!-- Canonical Url -->
+    <link rel="canonical" href="https://www.archie-harrodine.com/projects/vote">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/meta/favicon-v2-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/meta/favicon-v2-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/meta/apple-touch-icon-v2.png">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Archie Harrodine | Vote Page">
+    <meta property="og:description" content="Archie Harrodine - Vote Page">
+    <meta property="og:image" content="https://www.archie-harrodine.com/assets/images/preview.png">
+    <meta property="og:url" content="https://www.archie-harrodine.com">
+    <meta property="og:type" content="website">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Archie Harrodine | Vote Page">
+    <meta name="twitter:description" content="Archie Harrodine - Vote Page">
+    <meta name="twitter:image" content="https://www.archie-harrodine.com/assets/images/preview.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+
+      "name": "Modules",
+      "description": "A page for passing around a phone for voting for games like Mafia.",
+
+      "url": "https://www.archie-harrodine.com/vote",
+
+      "author": {
+        "@type": "Person",
+        "name": "Archie Harrodine"
+      }
+    }
+    </script>
+
+    <link rel="stylesheet" href="../../css/main.css">
+	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick-theme.css"/>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+	
+	<script type="module" src="../../js/colors.js"></script>
+    <script type="module" src="../../js/header.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.min.js"></script>
+
+</head>
+
+<body class="bg-bg-main text-text-text font-sans">
+        <!-- Header -->
+        <div id="header"></div>
+
+        <div class="max-w-4xl mx-auto p-6">
+            <h1 class="text-4xl font-bold text-text-title text-center mb-4">Vote</h1>
+            <hr class="border-2 border-text-extra_hover mb-4 w-3/4 md:w-1/2 mx-auto"/>
+
+            <div id="voteArea" class="space-y-4 w-3/4 md:w-1/2 mx-auto">
+                <p class="font-bold text-xl">Enter player names:</p>
+                <p id="emptyError" class="flex justify-center items-center hidden text-xl">Enter at least one player name.</p>
+
+                <div class="flex justify-center items-center">
+                    <textarea style="field-sizing: content;" id="playerInput" placeholder="Player 1&#10;Player 2&#10;..." rows="4" class="text-lg w-full min-h-[6.5rem] max-h-[15rem] border-2 border-gray-500 p-2 rounded"></textarea>
+                </div>
+
+                <div class="flex flex-col gap-2 justify-center items-center">
+                    <button id="startVote" class="w-1/2 py-2.5 rounded-xl bg-bg-primary text-white text-xl font-medium shadow-md transition-all duration-300 hover:bg-bg-primary_hover hover:shadow-lg active:scale-95">START VOTE</button>
+                </div>
+            </div>
+        </div>
+  </div>
+
+  <script>
+    const map = new Map();
+    const votes = [];
+
+    function vote(player) {
+        map.set(player, map.get(player)+1);
+        votes.push(player);
+        console.log(`${player}: ${map.get(player)}`);
+    }
+
+    function setupPassDevice() {
+        const voteArea = document.getElementById('voteArea');
+        voteArea.innerHTML = "";
+        const container = document.createElement('div');
+        container.className = "flex flex-col justify-center items-center"
+        const passText = document.createElement('p');
+        passText.className = "font-bold text-xl mb-2";
+        passText.textContent = "Pass the device to the next person."
+        const done = document.createElement('button');
+        done.className = "w-3/4 py-2.5 rounded-xl bg-bg-primary text-white text-xl font-medium shadow-md transition-all duration-300 hover:bg-bg-primary_hover hover:shadow-lg active:scale-95"
+        done.textContent = "DONE"
+        done.addEventListener("click", () => {
+            setupOptions();
+        });
+        container.appendChild(passText);
+        container.appendChild(done);
+        voteArea.appendChild(container);
+    }
+
+    function setupConfirmation(player) {
+        const voteArea = document.getElementById('voteArea');
+        voteArea.innerHTML = "";
+        const confirmationContainer = document.createElement('div');
+        confirmationContainer.id = "confirmContainer"
+        confirmationContainer.className = ""
+        const confirmationText = document.createElement('p');
+        confirmationText.id = "confirmText"
+        confirmationText.className = "font-bold text-xl mb-2";
+        confirmationText.textContent = `You want to vote for: ${player}`;
+        
+        const rejectButton = document.createElement('button');
+        rejectButton.className = "w-full py-2.5 rounded-xl bg-bg-primary text-white text-xl font-medium shadow-md transition-all duration-300 hover:bg-bg-primary_hover hover:shadow-lg active:scale-95";
+        rejectButton.textContent = "NO";
+        rejectButton.addEventListener("click", () => {
+            setupOptions();
+        });
+        const acceptButton = document.createElement('button');
+        acceptButton.className = "w-full py-2.5 rounded-xl bg-bg-primary text-white text-xl font-medium shadow-md transition-all duration-300 hover:bg-bg-primary_hover hover:shadow-lg active:scale-95";
+        acceptButton.textContent = "YES";
+        acceptButton.addEventListener("click", () => {
+            vote(player);
+            setupPassDevice();
+        });
+
+        const confirmationButtons = document.createElement('div')
+        confirmationButtons.className = "flex flex-row gap-2 justify-center items-center"
+        confirmationButtons.appendChild(acceptButton);
+        confirmationButtons.appendChild(rejectButton);
+        
+        confirmationContainer.appendChild(confirmationText);
+        confirmationContainer.appendChild(confirmationButtons);
+        voteArea.appendChild(confirmationContainer);
+    }
+
+    function setupOptions() {
+        const voteArea = document.getElementById('voteArea');
+        voteArea.innerHTML = "";
+        const optionsContainer = document.createElement('div');
+        optionsContainer.className = "flex flex-col gap-2 justify-center items-center mb-3"
+        map.forEach((votes, player) => {
+            const option = document.createElement('button');
+            option.className = "w-3/4 py-2.5 rounded-xl bg-bg-primary text-white text-xl font-medium shadow-md transition-all duration-300 hover:bg-bg-primary_hover hover:shadow-lg active:scale-95";
+            option.textContent = `${player}`;
+            option.addEventListener("click", () => { 
+                setupConfirmation(player);
+            });
+            optionsContainer.appendChild(option);
+        });
+        const finish = document.createElement('button');
+        finish.className = "w-full py-2.5 border-2 border-gray-500 rounded-xl bg-bg-card text-primary font-bold text-xl font-medium shadow-md transition-all duration-300 hover:bg-bg-hover hover:shadow-lg active:scale-95"
+        finish.textContent = "END VOTE"
+        finish.addEventListener("click", () => {
+            setupResultsScreen();
+        });
+
+        voteArea.appendChild(optionsContainer);
+        voteArea.appendChild(finish);
+    }
+
+    function setupResultsScreen() {
+        const voteArea = document.getElementById('voteArea');
+        voteArea.innerHTML = "";
+        const results = [...map.entries()].sort((a, b) => b[1] - a[1]);
+
+        const resultsContainer = document.createElement('div');
+        resultsContainer.className = "flex flex-col gap-2 w-full";
+
+        const resultsHeader = document.createElement('h2');
+        resultsHeader.className = "text-xl font-bold text-center"
+        resultsHeader.textContent = "FINAL RESULTS";
+        resultsContainer.appendChild(resultsHeader);
+
+        results.forEach(([player, count], idx) => {
+            isWinner = idx == 0;
+
+            const card = document.createElement('div');
+            card.className = `w-3/4 mx-auto py-2.5 rounded-xl ${isWinner ? 'bg-bg-primary_hover border-2 border-bg-title' : 'bg-bg-primary'} text-white text-xl font-medium shadow-md`
+            const content = document.createElement('div');
+            content.className = "flex justify-between items-center px-3";
+            const name = document.createElement('span');
+            name.className = `font-semibold text-xl`;
+            name.textContent = `${player}`;
+            const voteRes = document.createElement('span');
+            voteRes.className = `font-semibold text-lg`;
+            voteRes.textContent = `${count} ${count === 1 ? 'vote' : 'votes'}`;
+            content.appendChild(name);
+            content.appendChild(voteRes);
+            card.appendChild(content);
+            resultsContainer.appendChild(card);
+        });
+
+        const orderContainer = document.createElement('div');
+        orderContainer.className = "flex flex-col gap-2";
+        votes.forEach((p, idx) => {
+            order = document.createElement('p');
+            order.textContent = `- Player ${idx+1} voted for ${p}.`;
+            orderContainer.appendChild(order);
+        })
+
+        const rule = document.createElement('hr');
+        rule.className = "border-gray-500";
+
+        voteArea.appendChild(resultsContainer);
+        voteArea.appendChild(rule);
+        voteArea.appendChild(orderContainer);
+    }
+
+    document.getElementById('startVote').addEventListener("click", () => {
+        const textarea = document.getElementById('playerInput');
+        if (textarea.value.trim() == "") {
+            document.getElementById('emptyError').className = "flex justify-center items-center text-red-500";
+            return;
+        }
+        const players = textarea.value.split(/\r\n|\r|\n/).map(p => p.trim());
+        players.forEach(p => { map.set(p, 0); });
+
+        setupOptions();
+    });
+  </script>
+
+</body>
+
+</html>
